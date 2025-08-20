@@ -1,0 +1,109 @@
+---
+import ProjectBtn from "./Inicio/ProjectBtn.astro";
+import Image from "astro/components/Image.astro";
+---
+
+<div class="relative overflow-hidden">
+  <div
+    class="h-full w-full flex flex-col md:flex-row md:items-start mt-5 md:mt-10"
+  >
+    <!-- Contenido de texto -->
+    <div
+      class="text-center md:text-left flex-1 p-4 md:p-8 flex flex-col gap-6 md:gap-8 justify-center text-white"
+    >
+      <h1 class="text-2xl md:text-3xl font-semibold">Bismarck Mayta</h1>
+      <h3
+        class="flex flex-col md:flex-row items-center md:items-baseline text-3xl md:text-5xl"
+      >
+        Desarrollador
+        <span class="relative text-cyan-600 text-4xl md:text-3xl ml-2">
+          <span id="typing-text"></span>
+          <span
+            class="inline-block w-1 bg-cyan-400 ml-1 animate-blink h-6 md:h-8 align-middle"
+          ></span>
+        </span>
+      </h3>
+      <div class="relative mt-6">
+        <ProjectBtn />
+      </div>
+      <a
+        href="/sobremi"
+        class="inline-flex items-center gap-2 bg-[#00628081] text-white px-6 py-3 rounded-full font-semibold text-lg shadow-md hover:bg-[#71d3f181] transition-all duration-300 group w-[80%] md:w-[40%]"
+      >
+        SIGUIENTE
+        <span
+          class="animate-bounce ml-1 text-xl group-hover:translate-x-1 transition-transform duration-300"
+        >
+          ➜
+        </span>
+      </a>
+    </div>
+
+    <!-- Contenedor de imagen (superior derecha en desktop) -->
+    <div
+      class="hidden md:flex md:top-8 md:right-8 w-full md:w-auto max-w-[300px] md:max-w-[400px] mt-8 md:mt-0 mr-28 md:mr-48"
+    >
+      <Image
+        src="/imagenPrincipal.png"
+        alt="Imagen principal"
+        width={400}
+        height={400}
+        class="w-full h-auto object-contain"
+      />
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  .animate-blink {
+    animation: blink 1s step-end infinite;
+  }
+</style>
+
+<!-- @ts-expect-error -->
+<script is:client>
+  const words = ["Web", "Frontend", "Backend"];
+  const el = document.getElementById("typing-text");
+
+  let currentWordIndex = 0;
+  let currentCharIndex = 0;
+  let isDeleting = false;
+
+  function type() {
+    const word = words[currentWordIndex];
+
+    if (isDeleting) {
+      currentCharIndex--;
+    } else {
+      currentCharIndex++;
+    }
+
+    el.textContent = word.substring(0, currentCharIndex);
+
+    if (!isDeleting && currentCharIndex === word.length) {
+      setTimeout(() => {
+        isDeleting = true;
+        type();
+      }, 5000);
+      return;
+    }
+
+    if (isDeleting && currentCharIndex === 0) {
+      isDeleting = false;
+      currentWordIndex = (currentWordIndex + 1) % words.length;
+    }
+
+    setTimeout(type, isDeleting ? 60 : 100);
+  }
+
+  type();
+</script>

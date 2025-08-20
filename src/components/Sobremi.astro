@@ -1,0 +1,65 @@
+---
+import Habilidades from "./SobreMi/Habilidades.astro";
+import Experiencia from "./SobreMi/Experiencia.astro";
+import Educacion from "./SobreMi/Educacion.astro";
+---
+
+<section class="container mx-auto py-20 text-white">
+  <div>
+    <div>
+      <h2 class="text-3xl font-bold text-center mb-10">Sobre Mí</h2>
+
+      <div>
+        <div class="text-[10px] md:text-2xl flex justify-center gap-6 mb-12">
+          <a
+            href="#habilidades"
+            class="px-4 py-2 border border-teal-500 text-teal-300 hover:bg-teal-600 rounded"
+          >
+            Habilidades
+          </a>
+          <a
+            href="#experiencia"
+            class="px-4 py-2 border border-teal-500 text-teal-300 hover:bg-teal-600 rounded"
+          >
+            Experiencia
+          </a>
+          <a
+            href="#educacion"
+            class="px-4 py-2 border border-teal-500 text-teal-300 hover:bg-teal-600 rounded"
+          >
+            Educación
+          </a>
+        </div>
+      </div>
+
+      <Habilidades />
+      <Experiencia />
+      <Educacion />
+    </div>
+    <div class="flex flex-row justify-between w-full md:w-[80%]">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 bg-[#14b29d81] text-white px-6 py-3 rounded-full font-semibold text-[10px] md:text-lg shadow-md hover:bg-[#71d3f181] transition-all duration-300 group w-[40%] md:w-[20%]"
+      >
+        <span
+          class="animate-bounce ml-1 text-xl group-hover:translate-x-1 transition-transform duration-300"
+        >
+          ⬅
+        </span>
+        ANTERIOR
+      </a>
+
+      <a
+        href="/servicios"
+        class="inline-flex items-center gap-2 bg-[#00628081] text-white px-6 py-3 rounded-full font-semibold text-[10px] md:text-lg shadow-md hover:bg-[#71d3f181] transition-all duration-300 group w-[40%] md:w-[20%]"
+      >
+        SIGUIENTE
+        <span
+          class="animate-bounce ml-1 text-xl group-hover:translate-x-1 transition-transform duration-300"
+        >
+          ➜
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

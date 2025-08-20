@@ -1,0 +1,12 @@
+---
+// Props
+const { icon, name, isImg = false } = Astro.props;
+---
+<div class="flex flex-col md:flex-row md:gap-2 items-center">
+  {
+    isImg
+      ? <img src={icon} alt={name} class="w-7 h-7" />
+      : <i class={icon}></i>
+  }
+  <p class="text-[12px]">{name}</p>
+</div>

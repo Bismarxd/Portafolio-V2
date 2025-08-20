@@ -1,0 +1,18 @@
+{
+  "name": "portafolio",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.6",
+    "astro": "^5.7.12",
+    "swiper": "^11.2.6",
+    "tailwindcss": "^4.1.6",
+    "tsparticles": "^3.8.1"
+  }
+}

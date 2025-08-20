@@ -1,0 +1,89 @@
+---
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
+
+const servicios = [
+  {
+    icon: "✂️",
+    title: "Desarrollo de Sitios Web",
+    desc: "Creación de sitios web profesionales y personalizados",
+  },
+  {
+    icon: "✏️",
+    title: "Desarrollo de Aplicaciones Web",
+    desc: "Creación de aplicaciones web funcionales y eficientes",
+  },
+  {
+    icon: "🖥️",
+    title: "Integración de Sistemas",
+    desc: "Conexión y sincronización de sistemas",
+  },
+  {
+    icon: "📖",
+    title: "Desarrollo de APIs",
+    desc: "Creación de interfaces para comunicación entre aplicaciones",
+  },
+  {
+    icon: "🚀",
+    title: "Mantenimiento y Soporte",
+    desc: "Servicio continuo para asegurar funcionamiento óptimo",
+  },
+];
+---
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
+/>
+<!-- @ts-expect-error: usar Swiper desde CDN -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js" is:head></script>
+
+<section class="text-white py-5">
+  <div class="swiper relative h-full md:w-[70%]">
+    <div class="swiper-wrapper">
+      {servicios.map(({ icon, title, desc }) => (
+        <div class="swiper-slide">
+          <div class="bg-slate-500 rounded-lg px-6 py-4 flex sm:flex-col gap-x-6 group cursor-pointer hover:bg-[rgba(89,65,169,0.15)] transition-all duration-300">
+            <div class="text-3xl md:text-4xl text-cyan-700 mb-4">{icon}</div>
+            <div class="mb-8">
+              <div class="mb-2 text-2xl md:text-xl">{title}</div>
+              <p class="max-w-[200px] md:max-w-[350px] text-xl md:text-lg">{desc}</p>
+            </div>
+            <div class="text-3xl group-hover:rotate-45 group-hover:text-teal-800 transition-all duration-300">↗</div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="swiper-pagination absolute bottom-2 left-1/2 transform -translate-x-1/2"></div>
+    <div class="swiper-button-prev text-white !left-0"></div>
+    <div class="swiper-button-next text-white !right-0"></div>
+  </div>
+
+  <!-- Swiper Init -->
+  <!-- @ts-expect-error -->
+  <script is:client>
+    new Swiper(".swiper", {
+      slidesPerView: 1,
+      spaceBetween: 15,
+      autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 3,
+          spaceBetween: 15,
+        },
+      },
+    });
+  </script>
+</section>

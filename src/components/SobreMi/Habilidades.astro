@@ -1,0 +1,56 @@
+---
+import HabilidadItem from "./HabilidadItem.astro"
+
+const frontend = [
+  { name: "HTML5", icon: "fab fa-html5 text-orange-500" },
+  { name: "CSS", icon: "fab fa-css3 text-blue-400" },
+  { name: "JavaScript", icon: "fab fa-js text-amber-300" },
+  { name: "React", icon: "fab fa-react text-blue-300" },
+  { name: "Vue", icon: "fab fa-vuejs text-green-500" },
+  { name: "PHP", icon: "fab fa-php text-indigo-400" },
+  { name: "SASS", icon: "fab fa-sass text-cyan-600" },
+  { name: "GULP", icon: "fab fa-gulp text-red-400" },
+  { name: "TAILWIND", icon: "https://cdn.simpleicons.org/tailwindcss/38bdf8", isImg: true },
+  { name: "VITE", icon: "https://cdn.simpleicons.org/vite/646cff", isImg: true },
+  { name: "REDUX", icon: "https://cdn.simpleicons.org/redux/764abc", isImg: true },
+  { name: "ASTRO", icon: "https://cdn.simpleicons.org/astro/ff5d01", isImg: true },
+  { name: "NEXTJS", icon: "https://cdn.simpleicons.org/nextdotjs/000000", isImg: true },
+  { name: "REMIX", icon: "/public/iconos/remix-color.svg", isImg: true },
+]
+
+const backend = [
+  { name: "NODEJS", icon: "https://cdn.simpleicons.org/node.js/339933", isImg: true },
+  { name: "EXPRESS", icon: "https://cdn.simpleicons.org/express/000000", isImg: true },
+  { name: "STRAPI", icon: "https://cdn.simpleicons.org/strapi/4945FF", isImg: true },
+  { name: "FIREBASE", icon: "https://cdn.simpleicons.org/firebase/FFCA28", isImg: true },
+  { name: "MYSQL", icon: "https://cdn.simpleicons.org/mysql/4479A1", isImg: true },
+  { name: "MONGODB", icon: "https://cdn.simpleicons.org/mongodb/47A248", isImg: true },
+  { name: "SEQUELIZE", icon: "https://cdn.simpleicons.org/sequelize/52B0E7", isImg: true },
+  { name: "PRISMA", icon: "https://cdn.simpleicons.org/prisma/2D3748", isImg: true },
+  { name: "POSTMAN", icon: "https://cdn.simpleicons.org/postman/FF6C37", isImg: true },
+]
+---
+<section id="habilidades" class="mb-16">
+  <h3 class="text-2xl font-semibold mb-4">HABILIDADES</h3>
+  <div class="bg-[#039e8cb0] md:w-[60%] p-4 rounded-2xl">
+
+    <div class="mb-6">
+      <h4 class="font-bold">Frontend</h4>
+      <div class="grid grid-cols-3 md:grid-cols-5 gap-4 text-2xl mt-3">
+        {frontend.map((item) => (
+          <HabilidadItem {...item} />
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <h4 class="font-bold">Backend</h4>
+      <div class="grid grid-cols-3 md:grid-cols-5 gap-4 text-2xl">
+        {backend.map((item) => (
+          <HabilidadItem {...item} />
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>

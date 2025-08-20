@@ -1,0 +1,137 @@
+---
+const projects = [
+  {
+    title: "Seguimiento Clínico de Mascotas",
+    description:
+      "Proyecto web para gestionar el historial clínico de mascotas, facilitando el seguimiento de consultas, tratamientos y vacunas. Desarrollado como parte de una solución moderna para clínicas veterinarias.",
+    image: "/projectos/ProjectMonitoreoVetrinaria.png",
+    href: "#",
+    tecnologias: "React, Nodejs, MySql",
+  },
+  {
+    title: "Tienda Online de Videojuegos",
+    description:
+      "Tienda online básica de videojuegos, creada con Strapi como CMS. Permite explorar productos, añadir al carrito y realizar compras fácilmente.",
+    image: "/projectos/ProjectTiendaVideoJuegos.png",
+    href: "#",
+    tecnologias: "Nextjs, Nodejs, Strapi",
+  },
+  {
+    title: "Software de seguimiento para Titulados",
+    description:
+      "Software que realize para la carrera de Psicología de la UMSA. Facilita el registro y seguimiento de las actividades profesionales de los titulados.",
+    image: "/projectos/ProjectSeguimiento.png",
+    href: "#",
+    tecnologias: "Nextjs, Nodejs, MySql",
+  },
+  {
+    title: "E-commerce",
+    description:
+      "Tienda online completa con panel de clientes y de administradores. Permite gestionar productos, pedidos y usuarios con una experiencia fluida.",
+    image: "/projectos/ProjectEcommerce.png",
+    href: "#",
+    tecnologias: "Nextjs, Nodejs, MongoDb",
+  },
+];
+---
+
+<section class="bg-primary/30 p-2 md:h-full">
+  <div class="mx-auto flex flex-col gap-6">
+    <div class="flex flex-col md:flex-row md:gap-4">
+      <h2
+        class="text-white text-sm md:text-5xl text-center lg:text-left mt-4 xl:mt-8"
+      >
+        Mis Proyectos Principales
+      </h2>
+    </div>
+
+    <div
+      id="projects"
+      class="md:w-[70%] max-w-7xl mx-auto px-4 py-16 text-white text-center"
+    >
+      <p class="max-w-2xl mx-auto mb-12 text-gray-300">
+        A continuación, te presento algunos de los proyectos más destacados en
+        los que he trabajado. Cada uno representa mi enfoque en el diseño
+        funcional, rendimiento web y experiencia de usuario.
+      </p>
+
+      {
+        projects.map((project, index) => (
+          <div
+            class={`flex flex-col ${
+              index % 2 === 1 ? "md:flex-row-reverse" : "md:flex-row"
+            } items-center justify-center gap-8 mb-16`}
+          >
+            <img
+              src={project.image}
+              alt={`Imagen del proyecto ${project.title}`}
+              class="w-full md:w-[450px] rounded-lg shadow-lg"
+            />
+            <div class="max-w-md text-left bg-[#006d6789] p-4 rounded-2xl">
+              <h3 class="text-xl font-bold mb-2">{project.title}</h3>
+              <p class="mb-4 text-gray-300">{project.description}</p>
+              <p class="mb text-shadow-cyan-950">
+                Tecnologias Usadas:{" "}
+                <h5 class="mb-4 text-gray-300">{project.tecnologias}</h5>
+              </p>
+              <a
+                href={project.href}
+                class="inline-block px-6 py-3 border-2 bg-blue-400 border-[#002729] text-white font-bold rounded hover:bg-[#002729] hover:text-white transition-all duration-300"
+              >
+                Ver Proyecto
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="md:-mt-40">
+      <div class="flex flex-col md:flex-row gap-2 md:w-[80%]">
+        <a
+          href="https://www.notion.so/f09d0381126240858f4b1b9eb0b58548?v=d5253d87dfb54321b4797be622ce905d&pvs=4"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-6 py-3 bg-[#00677587] text-white font-semibold rounded hover:bg-[#005a66] hover:shadow-lg transition-all text-[10px] md:text-[15px] text-center mb-6 md:-mt-6 w-[80%]"
+        >
+          Ver Todos Mis proyectos en Notion
+        </a>
+
+        <a
+          href="https://github.com/Bismarxd?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-6 py-3 bg-[#7e220f87] text-white font-semibold rounded hover:bg-[#005a66] hover:shadow-lg transition-all text-[10px] md:text-[15px] text-center mb-6 md:-mt-6 w-[80%]"
+        >
+          Ver Todos Mis proyectos en GitHub
+        </a>
+      </div>
+
+      <div class="flex flex-row justify-between w-full md:w-[80%]">
+        <a
+          href="/servicios"
+          class="inline-flex items-center gap-2 bg-[#14b29d81] text-white px-6 py-3 rounded-full font-semibold text-[10px] md:text-lg shadow-md hover:bg-[#71d3f181] transition-all duration-300 group w-[40%] md:w-[20%]"
+        >
+          <span
+            class="animate-bounce ml-1 text-xl group-hover:translate-x-1 transition-transform duration-300"
+          >
+            ⬅
+          </span>
+          ANTERIOR
+        </a>
+
+        <a
+          href="/contacto"
+          class="inline-flex items-center gap-2 bg-[#00628081] text-white px-6 py-3 rounded-full font-semibold text-[10px] md:text-lg shadow-md hover:bg-[#71d3f181] transition-all duration-300 group w-[40%] md:w-[20%]"
+        >
+          SIGUIENTE
+          <span
+            class="animate-bounce ml-1 text-xl group-hover:translate-x-1 transition-transform duration-300"
+          >
+            ➜
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

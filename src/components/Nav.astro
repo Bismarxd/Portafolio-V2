@@ -1,0 +1,37 @@
+---
+const links = [
+  { name: "Inicio", path: "/", icon: "fa-solid fa-house" },
+  { name: "Habilidades", path: "/sobremi", icon: "fa-solid fa-user" },
+  { name: "Servicios", path: "/servicios", icon: "fa-solid fa-layer-group" },
+  { name: "Proyectos", path: "/proyectos", icon: "fa-solid fa-table-columns" },
+  { name: "Contacto", path: "/contacto", icon: "fa-solid fa-envelope" },
+];
+
+const { url } = Astro.request;
+const pathname = new URL(url).pathname;
+---
+
+<nav class="flex flex-col items-center md:justify-center gap-y-4 md:fixed bottom-0 md:top-1/2 md:-translate-y-1/2 right-0 w-full md:w-16 md:max-w-md md:h-auto z-50">
+  <div class="flex w-full md:flex-col items-center justify-between md:justify-center gap-y-10 px-4 h-[8rem] md:h-auto py-8 bg-[#0d2e5f84] backdrop-blur-sm text-3xl md:text-xl md:rounded-lg text-white">
+    {links.map((link) => {
+      const isActive = pathname === link.path;
+      return (
+        <a
+          href={link.path}
+          class={`relative flex items-center group hover:text-cyan-600 transition-all duration-500 ${isActive ? "text-cyan-400" : ""}`}
+        >
+          <!-- Tooltip: visible desde md: hacia arriba -->
+          <div class="absolute pr-14 right-0 hidden md:flex">
+            <div class={`${isActive ? "bg-[#16dbf57d] " : "bg-[#005f967d] "} text-white relative flex text-sm items-center p-[1rem] rounded-2xl`}>
+              <div class="text-[1.2rem] leading-none font-semibold capitalize">
+                {link.name}
+              </div>
+              <div class={`border-solid  ${isActive ? "border-l-[#16dbf57d]" : "border-l-[#005f967d]"} border-l-8 border-y-transparent border-y-[6px] border-r-0 absolute -right-2`}></div>
+            </div>
+          </div>
+          <i class={`${link.icon}`}></i>
+        </a>
+      );
+    })}
+  </div>
+</nav>
